@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=4 uid="uid://bwcw1iowjqhmp"]
+
+[ext_resource type="TileSet" uid="uid://7bcayph5gix1" path="res://resources/tiles/tiles.tres" id="1_88rkb"]
+[ext_resource type="Script" uid="uid://vvt4rj4htmcq" path="res://scripts/scenes/Playground.gd" id="1_i20g8"]
+[ext_resource type="Script" uid="uid://c5wbbyt5t11iw" path="res://scripts/ui/CameraController.gd" id="3_8tsvv"]
+[ext_resource type="PackedScene" uid="uid://bht0ppded0uix" path="res://scenes/entities/Player.tscn" id="4_gv6bp"]
+[ext_resource type="Script" uid="uid://chad12a3o8cxf" path="res://scripts/managers/InputManager.gd" id="5_gv6bp"]
+
+[node name="Root" type="Node2D"]
+script = ExtResource("1_i20g8")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="TileMapGround" type="TileMapLayer" parent="World"]
+tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAAAAAAAAAABAAAAAAD//wAAAAABAAAAAAD+/wAAAAABAAAAAAD9/wAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAD8/wAAAAABAAAAAAAEAAAAAAABAAAAAAD7/wAAAAABAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAACAAMAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAD//wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD6//v/AAABAAAAAAD6//z/AAAAAAAAAAD6//3/AAAAAAAAAAD6//7/AAAAAAAAAAD6////AAAAAAAAAAD6/wAAAAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wIAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAAFAPv/AAABAAAAAAA=")
+tile_set = ExtResource("1_88rkb")
+collision_visibility_mode = 1
+
+[node name="MainCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+zoom = Vector2(0.5, 0.5)
+script = ExtResource("3_8tsvv")
+target = NodePath("../Player")
+zoom_step = 5.0
+zoom_limit = 5
+zoom_level = 3
+
+[node name="Player" parent="." instance=ExtResource("4_gv6bp")]
+position = Vector2(-30, -75)
+
+[node name="InputManager" type="Node2D" parent="."]
+script = ExtResource("5_gv6bp")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="player_jump" from="InputManager" to="Player" method="jump"]
+[connection signal="player_main_action" from="InputManager" to="Player" method="main_action"]
+[connection signal="player_mouse" from="InputManager" to="Player" method="look_to"]
+[connection signal="player_move" from="InputManager" to="Player" method="move"]
+[connection signal="player_next_weapon" from="InputManager" to="Player" method="next_weapon"]
+[connection signal="player_previous_weapon" from="InputManager" to="Player" method="previous_weapon"]
+[connection signal="player_side_action" from="InputManager" to="Player" method="side_action"]
+[connection signal="player_third_action" from="InputManager" to="Player" method="third_action"]
+[connection signal="player_zoom" from="InputManager" to="MainCamera" method="zoom_to"]

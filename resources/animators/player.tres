@@ -1,0 +1,90 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=21 format=3 uid="uid://ce338qgschyko"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wqw0b"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oav0i"]
+animation = &"PlayerLeftFall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nci2c"]
+animation = &"PlayerLeftWalk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2o84f"]
+animation = &"PlayerRightFall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gwvu4"]
+animation = &"PlayerRightWalk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oav0i"]
+advance_mode = 2
+advance_expression = "is_on_floor() and velocity.x < 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2o84f"]
+advance_mode = 2
+advance_expression = "is_on_floor() and velocity.x > 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3xbqs"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bvsm6"]
+advance_mode = 2
+advance_expression = "velocity.x >= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c5uku"]
+advance_mode = 2
+advance_expression = "velocity.x <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1ct4b"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b7ypb"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e2is6"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x < 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lbadi"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x <= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_thbr7"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x > 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bb676"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x >= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ewjqd"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x >= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tslnr"]
+advance_mode = 2
+advance_expression = "not is_on_floor() and velocity.x >= 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j0s5t"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c7cci"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[resource]
+states/Idle/node = SubResource("AnimationNodeAnimation_wqw0b")
+states/Idle/position = Vector2(215, 147)
+states/PlayerLeftFall/node = SubResource("AnimationNodeAnimation_oav0i")
+states/PlayerLeftFall/position = Vector2(35, 414)
+states/PlayerLeftWalk/node = SubResource("AnimationNodeAnimation_nci2c")
+states/PlayerLeftWalk/position = Vector2(74, 231)
+states/PlayerRightFall/node = SubResource("AnimationNodeAnimation_2o84f")
+states/PlayerRightFall/position = Vector2(435, 414)
+states/PlayerRightWalk/node = SubResource("AnimationNodeAnimation_gwvu4")
+states/PlayerRightWalk/position = Vector2(377, 231)
+states/Start/position = Vector2(215, 79)
+transitions = ["Idle", "PlayerLeftWalk", SubResource("AnimationNodeStateMachineTransition_oav0i"), "Idle", "PlayerRightWalk", SubResource("AnimationNodeStateMachineTransition_2o84f"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_3xbqs"), "PlayerLeftWalk", "Idle", SubResource("AnimationNodeStateMachineTransition_bvsm6"), "PlayerRightWalk", "Idle", SubResource("AnimationNodeStateMachineTransition_c5uku"), "Idle", "PlayerLeftFall", SubResource("AnimationNodeStateMachineTransition_1ct4b"), "PlayerRightWalk", "PlayerLeftFall", SubResource("AnimationNodeStateMachineTransition_b7ypb"), "PlayerRightFall", "PlayerLeftFall", SubResource("AnimationNodeStateMachineTransition_e2is6"), "PlayerLeftWalk", "PlayerLeftFall", SubResource("AnimationNodeStateMachineTransition_lbadi"), "PlayerLeftFall", "PlayerRightFall", SubResource("AnimationNodeStateMachineTransition_thbr7"), "PlayerRightWalk", "PlayerRightFall", SubResource("AnimationNodeStateMachineTransition_bb676"), "PlayerLeftWalk", "PlayerRightFall", SubResource("AnimationNodeStateMachineTransition_ewjqd"), "Idle", "PlayerRightFall", SubResource("AnimationNodeStateMachineTransition_tslnr"), "PlayerRightFall", "Idle", SubResource("AnimationNodeStateMachineTransition_j0s5t"), "PlayerLeftFall", "Idle", SubResource("AnimationNodeStateMachineTransition_c7cci")]
+graph_offset = Vector2(-243, 202)

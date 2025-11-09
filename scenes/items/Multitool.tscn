@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgdw8rxwtwhm5"]
+
+[ext_resource type="PackedScene" uid="uid://dpc1nh2klpg54" path="res://scenes/items/Weapon.tscn" id="1_lxcm8"]
+[ext_resource type="SpriteFrames" uid="uid://8mo4dyfed23y" path="res://resources/animators/multitool.tres" id="2_fxap1"]
+[ext_resource type="Script" uid="uid://bk7x0afekf7jw" path="res://scripts/items/Multitool.gd" id="2_xnw82"]
+
+[node name="Multitool" instance=ExtResource("1_lxcm8")]
+script = ExtResource("2_xnw82")
+
+[node name="AnimatedSprite" parent="." index="0"]
+sprite_frames = ExtResource("2_fxap1")
+animation = &"idle"

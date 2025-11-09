@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpc1nh2klpg54"]
+
+[ext_resource type="Script" uid="uid://yiq8w7c6c0xt" path="res://scripts/items/Weapon.gd" id="1_yl3fb"]
+
+[node name="Weapon" type="Node2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_yl3fb")
+sprite = NodePath("AnimatedSprite")
+metadata/_custom_type_script = "uid://yiq8w7c6c0xt"
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
