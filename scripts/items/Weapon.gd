@@ -4,8 +4,11 @@ class_name Weapon
 
 @export
 var sprite:AnimatedSprite2D
+@export
+var world:WorldManager
 
 var weapon_name:String
+var weapon_owner:CharacterEntity2D
 
 
 func _ready():

@@ -9,7 +9,7 @@ func _ready():
 
 
 func main_action():
-	print(global_position)
+	world.dig_at(get_global_mouse_position(), 1)
 
 func side_action():
 	pass

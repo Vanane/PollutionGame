@@ -18,17 +18,14 @@ func _physics_process(_delta:float):
 func _process_controls(_delta:float):
 	for a in ["player_main_action", "player_side_action", "player_third_action", "player_jump", "player_next_weapon", "player_previous_weapon"]:
 		if Input.is_action_just_pressed(a, true):
-			print("emitting %s" % a)
 			self.get(a).emit()
 
 	var walk_direction:float = Input.get_axis("player_left", "player_right")
 	if walk_direction != 0.0:
-		print("emitting walk_direction")
 		player_move.emit(walk_direction)
 
 	var zoom_direction:float = 1. * float(Input.is_action_just_pressed("player_zoom")) - 1. * float(Input.is_action_just_pressed("player_dezoom"))
 	if zoom_direction != 0.0:
-		print("emitting zoom_direction")
 		player_zoom.emit(zoom_direction)
 	
 

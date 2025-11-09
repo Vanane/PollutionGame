@@ -63,9 +63,14 @@ func next_weapon():
 		var multitool:Multitool = scene.instantiate()
 		self.add_child(multitool)
 		multitool.owner = self
-		multitool.position = position
-		
-		equipped_weapon = multitool
+		multitool.global_position = global_position 
+
+		equip_weapon(multitool)
 
 func previous_weapon():
 	pass
+
+
+func equip_weapon(weapon:Weapon):
+	equipped_weapon = weapon
+	equipped_weapon.world = world
