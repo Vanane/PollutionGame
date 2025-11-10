@@ -42,6 +42,11 @@ func main_action():
 		equipped_weapon.main_action()
 
 
+func main_action_held():
+	if equipped_weapon != null:
+		equipped_weapon.main_action()
+
+
 func side_action():
 	if not equipped_weapon == null:
 		equipped_weapon.side_action()

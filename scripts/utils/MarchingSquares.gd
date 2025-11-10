@@ -34,6 +34,29 @@ static var Triangles:Dictionary[int, PackedVector2Array] = {
 	15:PackedVector2Array([Vector2(.0, .0), Vector2(1., .0), Vector2(1., 1.), Vector2(.0, .0), Vector2(1., 1.), Vector2(.0, 1.), ]),
 }
 
+static var Lines:Dictionary[int, PackedVector2Array] = {
+	0: [],
+	1: PackedVector2Array([Vector2(.0, .5), Vector2(.5, 1.), ]),
+	2: PackedVector2Array([Vector2(.5, 1.), Vector2(1., .5), ]),
+	3: PackedVector2Array([Vector2(.0, .5), Vector2(1., .5), ]),
+	4: PackedVector2Array([Vector2(1., .5), Vector2(.5, .0), ]),
+	5: PackedVector2Array([Vector2(.5, .0), Vector2(.0, .5), Vector2(1., .5), Vector2(.5, 1.), ]),
+	6: PackedVector2Array([Vector2(.5, 1.), Vector2(.5, .0), ]),
+	7: PackedVector2Array([Vector2(.0, .5), Vector2(.5, .0)]),
+	8: PackedVector2Array([Vector2(.0, .5), Vector2(.5, .0), ]),
+	9: PackedVector2Array([Vector2(.5, .0), Vector2(.5, 1.), ]),
+	10:PackedVector2Array([Vector2(.5, .0), Vector2(1., .5), Vector2(.5, 1.), Vector2(.0, .5), ]),
+	11:PackedVector2Array([Vector2(.5, .0), Vector2(1., .5), ]),
+	12:PackedVector2Array([Vector2(1., .5), Vector2(.0, .5), ]),
+	13:PackedVector2Array([Vector2(1., .5), Vector2(.5, 1.), ]),
+	14:PackedVector2Array([Vector2(.5, 1.), Vector2(.0, .5), ]),
+	15:PackedVector2Array([]),
+}
+
+
+static var EdgeLines:Dictionary[int, PackedVector2Array] = {
+	
+}
 
 """
 Returns a Corners bitflag corresponding to which corners of the marching square forme by those are enabled.

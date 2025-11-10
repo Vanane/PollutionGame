@@ -1,7 +1,9 @@
 extends Node2D
 class_name WorldManager
 
-const RENDER_DISTANCE:Vector2i = Vector2i(6, 4) # chunks
+const RENDER_DISTANCE:Vector2i = Vector2i(4, 4) # chunks
+const CHUNK_SCENE:StringName = "res://scenes/world/Chunk.tscn"
+
 
 @export
 var player:Player
@@ -28,6 +30,8 @@ func _ready():
 
 
 func _process(delta: float) -> void:
+	print("Chunk %s tile %s" % [normalize_position(get_global_mouse_position()), Chunk.normalize_position(get_global_mouse_position())])
+	
 	for number in active_chunks.keys():
 		if not is_chunk_renderable(number):
 			disable_chunk(number)
@@ -44,13 +48,18 @@ func is_chunk_renderable(number:Vector2i) -> bool:
 	return (Vector2i(player.global_position) - (number * ChunkGenerator.CHUNK_TILE_SIZE)).length() <= (ChunkGenerator.CHUNK_TILE_SIZE * RENDER_DISTANCE).length()
 
 
-func dig_at(at:Vector2, radius:float):
-	pass
+func dig_at(at:Vector2):
+	var chunk_at:Vector2i = normalize_position(at)
+	var chunk:Chunk = chunks[chunk_at]
+
+	chunk.dig_at(at)
+
+	chunk.refresh_meshes(chunkgen.get_tilemap_mesh(chunk.tilemap), chunkgen.get_tilemap_polygons(chunk.tilemap))
 
 
-func normalize_position(position:Vector2):
+static func normalize_position(_position:Vector2):
 	"""Returns a position aligned with the chunk grid from a given position vector"""
-	return Vector2i(position) / (ChunkGenerator.CHUNK_TILE_SIZE)
+	return Vector2i(_position) / (ChunkGenerator.CHUNK_TILE_SIZE)
 
 
 func enable_chunk(number:Vector2i):
@@ -75,10 +84,16 @@ func get_or_generate_chunk(number:Vector2i) -> Chunk:
 
 func generate_chunk(number:Vector2i) -> Chunk:
 	print("generating %s" % number)
-	chunks[number] = chunkgen.generate(number)
-	add_child(chunks[number])
-	chunks[number].owner = self
-	chunks[number].global_position = number * ChunkGenerator.CHUNK_TILE_SIZE - ChunkGenerator.CHUNK_TILE_SIZE/2
-	chunks[number].scale = TileGenerator.TILE_SIZE
 
-	return chunks[number]
+	var c:Chunk = (load(CHUNK_SCENE) as PackedScene).instantiate()
+	c.chunk_number = number
+	add_child(c)
+	c.owner = self
+	c.global_position = number * ChunkGenerator.CHUNK_TILE_SIZE
+	c.scale = TileGenerator.TILE_SIZE
+
+	var data = chunkgen.generate(number)
+	c.refresh_data(data[0], data[1], data[2])
+
+	chunks[number] = c
+	return c

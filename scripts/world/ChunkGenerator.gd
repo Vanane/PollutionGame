@@ -1,13 +1,12 @@
 extends Object
 class_name ChunkGenerator
 
-const CHUNK_SCENE:StringName = "res://scenes/world/Chunk.tscn"
-const CHUNK_SIZE:Vector2i = Vector2i(32, 32)
 const TILE_COUNT:Vector2i = Vector2i(10, 10)
+const TILE_THRESHOLD:float = 0.125
 
 static var CHUNK_TILE_SIZE:Vector2i:
 	get:
-		return CHUNK_SIZE * TileGenerator.TILE_SIZE
+		return Chunk.CHUNK_SIZE * TileGenerator.TILE_SIZE
 
 var seed:int
 
@@ -18,16 +17,21 @@ func _init(seed:int):
 	self.tilegen = TileGenerator.new(seed)
 
 
-func generate(chunk_number:Vector2i) -> Chunk:
-	var c:Chunk = (load(CHUNK_SCENE) as PackedScene).instantiate()
-	c.chunk_number = chunk_number	
-	var tiles = tilegen.generate(CHUNK_SIZE, chunk_number * CHUNK_SIZE)
-	c.init_mesh = get_tilemap_mesh(tiles, 0.0)
-	c.init_collision_mesh = c.init_mesh
-	return c
+func generate(chunk_number:Vector2i) -> Array:
+	"""Returns an array containing all the data needed for a chunk.
+	0: tilemap:Array[Array[float]]
+	1: mesh:ArrayMesh
+	2: polygons:Array[Array[Vector2]]
+	"""
+	var tiles = tilegen.generate(Chunk.CHUNK_SIZE, chunk_number * Chunk.CHUNK_SIZE)
+	return [
+		tiles,
+		get_tilemap_mesh(tiles),
+		get_tilemap_polygons(tiles)
+	]
 
 
-func get_tilemap_mesh(tiles:Array, threshold:float):
+func get_tilemap_mesh(tiles:Array) -> ArrayMesh:
 	var surface:Array = []
 	surface.resize(Mesh.ARRAY_MAX)
 	var vertices:PackedVector2Array = PackedVector2Array()
@@ -35,13 +39,13 @@ func get_tilemap_mesh(tiles:Array, threshold:float):
 
 	for x in range(0, len(tiles) - 1):
 		for y in range(0, len(tiles[x]) - 1):
-			var flag = MarchingSquares.get_flag(tiles[x][y], tiles[x+1][y], tiles[x+1][y+1], tiles[x][y+1], threshold)
+			var flag = MarchingSquares.get_flag(tiles[x][y], tiles[x+1][y], tiles[x+1][y+1], tiles[x][y+1], TILE_THRESHOLD)
 			var verts = MarchingSquares.Triangles[flag]
-			for v in verts:
-				vertices.append(v + Vector2(x, y))
 
-				# TODO : use the coordinates of the current tile instead of using the vertices
-				uvs.append(v / Vector2(TILE_COUNT))
+			if len(verts):
+				var vuv = get_tile_vertices_uvs(tiles, x, y)
+				vertices.append_array(vuv[Mesh.ARRAY_VERTEX])
+				uvs.append_array(vuv[Mesh.ARRAY_TEX_UV])
 
 	surface[Mesh.ARRAY_VERTEX] = vertices
 	surface[Mesh.ARRAY_TEX_UV] = uvs
@@ -54,7 +58,53 @@ func get_tilemap_mesh(tiles:Array, threshold:float):
 	return m
 
 
-static func generate_tile_uvs(x:int, y:int):
-	return PackedVector2Array([
-		Vector2(.0, .0)
-	]);
+func get_tilemap_polygons(tiles:Array) -> Array[Array]:
+	var polygons:Array[Array] = []
+	var visited:Dictionary[Vector2i, bool] = {}
+	for x in range(0, len(tiles) - 1):
+		for y in range(0, len(tiles[x]) - 1):
+			var vec:Vector2i = Vector2i(x, y)
+			if not visited.has(vec):
+				var vertices:Array[Vector2] = explore_polygon(tiles, x, y, vec, [], visited)
+				visited[vec] = true
+				if len(vertices):
+					polygons.append([])
+					polygons[-1] = vertices
+	return polygons
+
+
+func explore_polygon(tiles:Array, x:int, y:int, from:Vector2i, vertices:Array[Vector2], visited:Dictionary[Vector2i, bool]) -> Array[Vector2]:
+	if x < 0 or y < 0 or x >= len(tiles) - 1 or y >= len(tiles[x]) - 1 or visited.has(Vector2i(x, y)):
+		return vertices
+	visited[Vector2i(x, y)] = true
+	var flag = MarchingSquares.get_flag(tiles[x][y], tiles[x+1][y], tiles[x+1][y+1], tiles[x][y+1], TILE_THRESHOLD)
+
+	for v in MarchingSquares.Lines[flag]:
+		vertices.append(v + Vector2(x, y))
+		explore_polygon(tiles, x, y+1, Vector2i(x, y), vertices, visited)
+		explore_polygon(tiles, x+1, y, Vector2i(x, y), vertices, visited)
+		explore_polygon(tiles, x, y-1, Vector2i(x, y), vertices, visited)
+		explore_polygon(tiles, x-1, y, Vector2i(x, y), vertices, visited)
+
+	return vertices
+
+func get_tile_polygon(tiles:Array, x:int, y:int):
+	pass
+
+
+func get_tile_vertices_uvs(tiles:Array, x:int, y:int) -> Dictionary[Mesh.ArrayType, Array]:
+	"""
+	Returns : 0: vertices, 1: uvs
+	"""
+	var vertices:PackedVector2Array = []
+	var uvs:PackedVector2Array = []
+	var flag = MarchingSquares.get_flag(tiles[x][y], tiles[x+1][y], tiles[x+1][y+1], tiles[x][y+1], TILE_THRESHOLD)
+	var verts = MarchingSquares.Triangles[flag]
+	for v in verts:
+			vertices.append(v + Vector2(x, y))
+			# TODO : use the coordinates of the current tile instead of using the vertices
+			uvs.append(v / Vector2(TILE_COUNT))
+
+
+	return { Mesh.ARRAY_VERTEX:vertices, Mesh.ARRAY_TEX_UV:uvs }
+	
