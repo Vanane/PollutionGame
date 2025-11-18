@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://yyd8k276ts50"]
+[gd_scene load_steps=4 format=3 uid="uid://yyd8k276ts50"]
 
 [ext_resource type="Script" uid="uid://d1wwks2y3luid" path="res://scripts/world/Chunk.gd" id="1_kv6qu"]
 [ext_resource type="Texture2D" uid="uid://bwgkssxw0gbta" path="res://resources/sprites/tiles/tiles.png" id="2_3ka2p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ka2p"]
+size = Vector2(32, 32)
 
 [node name="Chunk" type="StaticBody2D"]
 script = ExtResource("1_kv6qu")
@@ -12,3 +15,8 @@ texture = ExtResource("2_3ka2p")
 
 [node name="CollisionPolygon" type="CollisionPolygon2D" parent="."]
 build_mode = 1
+
+[node name="DebugChunkShape" type="CollisionShape2D" parent="."]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_3ka2p")
+disabled = true

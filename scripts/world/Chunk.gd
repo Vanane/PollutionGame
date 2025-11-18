@@ -1,14 +1,14 @@
 extends StaticBody2D
 class_name Chunk
 
-const CHUNK_SIZE:Vector2i = Vector2i(32, 32)
+const CHUNK_SIZE:Vector2i = Vector2i(16, 16)
 
 @onready
 var mesh_instance:MeshInstance2D = $"./MeshInstance"
 
 var chunk_number:Vector2i
 var tilemap:Array
-
+var neighbours:Dictionary[Vector2i, Chunk]
 
 var collision_polygons:Array[CollisionPolygon2D]
 
@@ -16,14 +16,12 @@ func _ready() -> void:
 	name = "Chunk%s_%s" % [chunk_number.x, chunk_number.y]
 
 
-func dig_at(at:Vector2):
-	var norm_at:Vector2i = normalize_position(at)
-	tilemap[norm_at.x][norm_at.y] = -1.0
+func dig_at(at:Vector2i):
+	for x in range(0,2):
+		for y in range(0,2):
+			#tilemap[at.x+x][at.y+y] = -1.0
+			tilemap[at.x][at.y] = -1.0
 
-
-static func normalize_position(_position:Vector2):
-	"""Returns a position aligned with the tile grid from a given position vector"""
-	return Vector2i(_position) / TileGenerator.TILE_SIZE % CHUNK_SIZE
 
 
 func refresh_data(_tilemap:Array, _mesh:Mesh, _polygons:Array):

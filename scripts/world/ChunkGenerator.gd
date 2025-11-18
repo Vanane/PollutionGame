@@ -1,7 +1,7 @@
 extends Object
 class_name ChunkGenerator
 
-const TILE_COUNT:Vector2i = Vector2i(10, 10)
+const TILE_COUNT:Vector2i = Vector2i(10,1)
 const TILE_THRESHOLD:float = 0.125
 
 static var CHUNK_TILE_SIZE:Vector2i:
@@ -103,7 +103,8 @@ func get_tile_vertices_uvs(tiles:Array, x:int, y:int) -> Dictionary[Mesh.ArrayTy
 	for v in verts:
 			vertices.append(v + Vector2(x, y))
 			# TODO : use the coordinates of the current tile instead of using the vertices
-			uvs.append(v / Vector2(TILE_COUNT))
+			uvs.append((v / Vector2(TILE_COUNT) * (tiles[x][y]*5)).snapped(Vector2(.1,2)))
+			print((v / Vector2(TILE_COUNT) * (tiles[x][y]*5)).snapped(Vector2(.1,2.1)))
 
 
 	return { Mesh.ARRAY_VERTEX:vertices, Mesh.ARRAY_TEX_UV:uvs }

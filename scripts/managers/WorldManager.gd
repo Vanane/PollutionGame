@@ -30,15 +30,13 @@ func _ready():
 
 
 func _process(delta: float) -> void:
-	print("Chunk %s tile %s" % [normalize_position(get_global_mouse_position()), Chunk.normalize_position(get_global_mouse_position())])
-	
 	for number in active_chunks.keys():
 		if not is_chunk_renderable(number):
 			disable_chunk(number)
 
+	var norm:Vector2i = normalize_position(player.global_position)[1]
 	for x in range(-RENDER_DISTANCE.x, RENDER_DISTANCE.x + 1):
 		for y in range(-RENDER_DISTANCE.y, RENDER_DISTANCE.y + 1):
-			var norm:Vector2i = normalize_position(player.global_position)
 			var number:Vector2i = norm + Vector2i(x, y)
 			if is_chunk_renderable(number) and not active_chunks.has(number):
 				enable_chunk(number)
@@ -49,17 +47,28 @@ func is_chunk_renderable(number:Vector2i) -> bool:
 
 
 func dig_at(at:Vector2):
-	var chunk_at:Vector2i = normalize_position(at)
+	var norm = normalize_position(at)
+	var chunk_at:Vector2i = norm[1]
+	var tile_at:Vector2i = norm[2]
 	var chunk:Chunk = chunks[chunk_at]
 
-	chunk.dig_at(at)
-
+	chunk.dig_at(tile_at)
+	
 	chunk.refresh_meshes(chunkgen.get_tilemap_mesh(chunk.tilemap), chunkgen.get_tilemap_polygons(chunk.tilemap))
 
 
 static func normalize_position(_position:Vector2):
-	"""Returns a position aligned with the chunk grid from a given position vector"""
-	return Vector2i(_position) / (ChunkGenerator.CHUNK_TILE_SIZE)
+	"""Returns an array with the following data :
+	0: the position normalised to the center of the nearest tile
+	1: the chunk number above which is _position
+	2: the tile number in that chunk above which is _position
+	"""
+
+	var chunk:Vector2i = Vector2i(ceil(_position / Vector2(ChunkGenerator.CHUNK_TILE_SIZE))) - Vector2i.ONE
+	
+	var tile:Vector2i = abs(Vector2i(ceil(_position - Vector2(chunk * ChunkGenerator.CHUNK_TILE_SIZE))) / TileGenerator.TILE_SIZE)
+	var pos:Vector2 = chunk * ChunkGenerator.CHUNK_TILE_SIZE + tile * TileGenerator.TILE_SIZE
+	return [pos, chunk, tile]
 
 
 func enable_chunk(number:Vector2i):
